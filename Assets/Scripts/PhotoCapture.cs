@@ -1,22 +1,45 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PhotoCapture : MonoBehaviour
 {
     [Header("Referanslar")]
     [SerializeField] private Camera mainCamera;
     [SerializeField] private Renderer displayQuadRenderer;
+    [SerializeField] private Transform photoDisplayQuad;
 
     [Header("Fotoðraf Ayarlarý")]
     [SerializeField] private int photoWidth = 1920;
     [SerializeField] private int photoHeight = 1080;
+    [SerializeField] private float placementDistance = 3f;
 
     private Texture2D LastCapturedPhoto;
+    private Renderer quadRenderer;
+    private bool isHandingPhoto = false;
+
+    private void Start()
+    {
+        if (photoDisplayQuad != null)
+        {
+            quadRenderer = photoDisplayQuad.GetComponent<Renderer>();
+            photoDisplayQuad.gameObject.SetActive(false);
+        }
+    }
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             TakeSnapshot();
-        } 
+        }
+
+        if (isHandingPhoto)
+        {
+            PositionPhotoInFrontOfCamera();
+            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                PlacePhotoInWorld();
+            }
+        }
     }
 
     private void TakeSnapshot()
@@ -32,7 +55,12 @@ public class PhotoCapture : MonoBehaviour
         RenderTexture.active = null;
         Destroy(rt);
 
-        ApplyPhotoToQuad();
+        if (quadRenderer != null)
+        {
+            quadRenderer.material.mainTexture = LastCapturedPhoto;
+            photoDisplayQuad.gameObject.SetActive(true);
+            isHandingPhoto = true; 
+        }
 
     }
 
@@ -42,5 +70,17 @@ public class PhotoCapture : MonoBehaviour
         {
             displayQuadRenderer.material.mainTexture = LastCapturedPhoto;
         }
+    }
+
+    private void PositionPhotoInFrontOfCamera()
+    {
+        photoDisplayQuad.position = mainCamera.transform.position + (mainCamera.transform.forward * placementDistance);
+        photoDisplayQuad.rotation = mainCamera.transform.rotation;
+    }
+
+    private void PlacePhotoInWorld()
+    {
+        isHandingPhoto = false;
+
     }
 }

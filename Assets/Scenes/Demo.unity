@@ -7453,6 +7453,7 @@ GameObject:
   - component: {fileID: 62046719}
   - component: {fileID: 62046718}
   - component: {fileID: 62046723}
+  - component: {fileID: 62046724}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -7586,6 +7587,20 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &62046724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62046717}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33916f10fb6aac74982f1cc7659927a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasicFPSController
+  moveSpeed: 5
+  mouseSensitivity: 0.1
 --- !u!1001 &63224843
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -232721,8 +232736,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PhotoCapture
   mainCamera: {fileID: 62046721}
   displayQuadRenderer: {fileID: 1585141429}
+  photoDisplayQuad: {fileID: 1585141431}
   photoWidth: 1920
   photoHeight: 1080
+  placementDistance: 3
 --- !u!4 &1638001572
 Transform:
   m_ObjectHideFlags: 0
